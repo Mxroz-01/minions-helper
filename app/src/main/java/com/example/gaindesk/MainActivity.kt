@@ -198,7 +198,12 @@ class MainActivity : Activity() {
     }
 
     private fun launchOverlay() {
-        startForegroundService(Intent(this, OverlayService::class.java))
+        val serviceIntent = Intent(this, OverlayService::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            startForegroundService(serviceIntent)
+        } else {
+            startService(serviceIntent)
+        }
         overlayBtn.postDelayed({ refreshButtons() }, 300)
         Toast.makeText(this, "Overlay started. Open your game and tap the MIC bubble.", Toast.LENGTH_LONG).show()
     }
