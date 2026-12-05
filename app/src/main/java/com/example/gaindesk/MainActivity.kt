@@ -154,7 +154,7 @@ class MainActivity : Activity() {
             12f, if (Shared.hookReady) Color.parseColor("#3DDC84") else Color.parseColor("#FF4D4D")
         ))
         root.addView(label(
-            ""Start microphone" only lets you hear yourself. The voice changer for other apps works through the LSPosed hook, whether or not it is running.",
+            "\"Start microphone\" only lets you hear yourself. The voice changer for other apps works through the LSPosed hook, whether or not it is running.",
             12f, muted
         ))
 
