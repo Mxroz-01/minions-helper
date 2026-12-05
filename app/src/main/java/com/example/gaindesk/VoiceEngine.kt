@@ -1,4 +1,4 @@
-package com.example.gaindesk
+ package com.example.gaindesk
 
 import android.annotation.SuppressLint
 import android.media.AudioAttributes
@@ -6,6 +6,7 @@ import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.AudioTrack
 import android.media.MediaRecorder
+import android.os.Build
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.floor
@@ -66,7 +67,7 @@ class VoiceEngine {
             AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT,
             max(inMin, frame * 4)
         )
-        val track = AudioTrack.Builder()
+        val trackBuilder = AudioTrack.Builder()
             .setAudioAttributes(
                 AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_MEDIA)
@@ -80,8 +81,14 @@ class VoiceEngine {
             )
             .setBufferSizeInBytes(max(outMin, frame * 4))
             .setTransferMode(AudioTrack.MODE_STREAM)
-            .setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
-            .build()
+
+        // Low-latency performance mode is available from Android 8.0 (API 26).
+        // Keep the default mode on Android 7.x (API 24-25).
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            trackBuilder.setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
+        }
+
+        val track = trackBuilder.build()
 
         // pitch shifter state: two crossfading delay taps
         val bufLen = 8192
